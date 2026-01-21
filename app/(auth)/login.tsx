@@ -19,16 +19,19 @@ export default function Login() {
 
     try {
       setLoading(true);
+
       const res = await loginApi(username, password);
+
       Alert.alert("Success", res.data.message);
       router.replace("/calculator"); // calculator
+
     } catch (err: any) {
-      Alert.alert(
-        "Login Failed",
-        err.response?.data?.message || "Server error"
-      );
-    }
-    finally{setLoading(false);}
+      if (err.response?.status === 401) {
+      Alert.alert("Login Failed","Invalid username or password");
+    } else {
+      Alert.alert("Error","Network error");
+    }  
+  } finally{setLoading(false);}
   };
 
   return (

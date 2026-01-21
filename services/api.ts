@@ -7,7 +7,8 @@ export const loginApi = (username: string, password: string) => {
   return axios.post(`${BASE_URL}/auth/login`, {
     username,
     password,
-  });
+  }
+);
 };
 
 export const registerApi = (username: string, password: string) => {
